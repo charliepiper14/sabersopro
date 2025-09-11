@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabers Pro Google Ads - Strategic Performance Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #162642 0%, #1a2d4f 100%);
+            color: white;
+            line-height: 1.5;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            page-break-after: always;
+        }
+        
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            height: 60px;
+        }
+        
+        .slide-number {
+            background: #cc5b27;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .main-title {
+            font-size: 3.2em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #cc5b27, #ff7c4c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 1.4em;
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #cc5b27;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #cc5b27;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-number {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #cc5b27;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #cc5b27, #ff7c4c);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .opportunity-box {
+            background: linear-gradient(135deg, #28a745, #34ce57);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .technical-box {
+            background: linear-gradient(135deg, #2196F3, #42a5f5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .highlight-box h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        
+        .three-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .data-table {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .data-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th {
+            background: #cc5b27;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .performance-table {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .performance-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .performance-table th {
+            background: #2c3e50;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 13px;
+            text-align: left;
+        }
+        
+        .performance-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+        }
+        
+        .current { background: #ffc107; color: white; font-weight: bold; text-align: center; }
+        .month1 { background: #2196F3; color: white; font-weight: bold; text-align: center; }
+        .month3 { background: #28a745; color: white; font-weight: bold; text-align: center; }
+        
+        .bullet-points {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .bullet-points li {
+            margin: 12px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+        }
+        
+        .bullet-points li:before {
+            content: "▶";
+            color: #cc5b27;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .competitor-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(204, 91, 39, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .tier-box {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .tier-title {
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .optimization-box {
+            background: rgba(33, 150, 243, 0.2);
+            border: 2px solid #2196F3;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .optimization-title {
+            color: #2196F3;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .roi-visual {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .roi-box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1;
+            margin: 0 8px;
+        }
+        
+        .arrow {
+            font-size: 1.8em;
+            color: #cc5b27;
+        }
+
+        @media print {
+            .slide { page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Title -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">01</div>
+        </div>
+        <div class="main-title">Sabers Pro Google Ads</div>
+        <div class="subtitle">Strategic Performance Analysis & Attribution Optimization</div>
+        
+        <div class="technical-box">
+            <h3>Attribution Model Resolution & Optimization Opportunities</h3>
+            <p>Data Analysis Complete: 61,446 Search Terms | 1,855 Conversions | $119.22 CPA | Seasonal Patterns Identified</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">$119.22</span>
+                <div class="stat-label">Search Terms CPA</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">1,855</span>
+                <div class="stat-label">Total Conversions (30-day)</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">151</span>
+                <div class="stat-label">Converting Search Terms</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">38.5%</span>
+                <div class="stat-label">Spend from Added Keywords</div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <div style="font-size: 1.1em; margin-top: 20px;">Analysis Period: <strong>August 12 - September 10, 2025 (30 days)</strong></div>
+            <div style="opacity: 0.8; margin-top: 8px;">Corrected Data: Technical attribution issues resolved, seasonal patterns identified</div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Attribution Analysis Resolution -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">02</div>
+        </div>
+        <div class="section-title">Strategic Optimization Opportunities Assessment</div>
+        
+        <div class="stats-grid">
+            <div class="stat-card" style="border-color: #28a745;">
+                <span class="stat-number" style="color: #28a745;">1,855</span>
+                <div class="stat-label">Monthly Conversions Identified</div>
+            </div>
+            <div class="stat-card" style="border-color: #2196F3;">
+                <span class="stat-number" style="color: #2196F3;">20-30%</span>
+                <div class="stat-label">CPA Improvement Potential</div>
+            </div>
+            <div class="stat-card" style="border-color: #ffc107;">
+                <span class="stat-number" style="color: #ffc107;">151</span>
+                <div class="stat-label">High-Value Converting Terms</div>
+            </div>
+            <div class="stat-card" style="border-color: #cc5b27;">
+                <span class="stat-number" style="color: #cc5b27;">70%</span>
+                <div class="stat-label">Target Keyword Coverage</div>
+            </div>
+        </div>
+
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Optimization Opportunity</th>
+                    <th>Current Performance</th>
+                    <th>Improvement Potential</th>
+                    <th>Strategic Priority</th>
+                </tr>
+                <tr>
+                    <td><strong>Attribution Model Optimization</strong></td>
+                    <td>5 conversion actions, mixed models</td>
+                    <td>8-12% CPA improvement</td>
+                    <td style="color: #28a745;">HIGH IMPACT</td>
+                </tr>
+                <tr>
+                    <td><strong>Search Term Coverage</strong></td>
+                    <td>38.5% added keyword control</td>
+                    <td>Enhanced traffic control</td>
+                    <td style="color: #28a745;">HIGH IMPACT</td>
+                </tr>
+                <tr>
+                    <td><strong>Campaign Architecture</strong></td>
+                    <td>$119.22 search terms CPA</td>
+                    <td>Target $95 CPA achievable</td>
+                    <td style="color: #2196F3;">MEDIUM IMPACT</td>
+                </tr>
+                <tr>
+                    <td><strong>Competitive Positioning</strong></td>
+                    <td>Strong neopixel advantage</td>
+                    <td>Market share expansion</td>
+                    <td style="color: #2196F3;">MEDIUM IMPACT</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="opportunity-box">
+            <h3>Strategic Foundation Assessment</h3>
+            <p><strong>Strengths Identified:</strong> Strong conversion volume, efficient brand performance, neopixel market positioning<br>
+            <strong>Optimization Focus:</strong> Technical efficiency improvements and systematic scaling approach<br>
+            <strong>Growth Potential:</strong> 40-60% conversion volume increase through structured optimization</p>
+        </div>
+    </div>
+
+    <!-- Slide 3: Seasonal Performance Context -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">03</div>
+        </div>
+        <div class="section-title">Seasonal Performance Context Analysis</div>
+        
+        <div class="tier-box">
+            <div class="tier-title">July-August Seasonal Pattern Identified</div>
+            <div style="font-size: 13px;">
+                <strong>Client Insight:</strong> "End of July and August are typically pretty low and sales are starting to recover already"<br>
+                <strong>Analysis:</strong> CPA increases align with reduced seasonal demand rather than campaign degradation
+            </div>
+        </div>
+
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Performance Metric</th>
+                    <th>Observed Change</th>
+                    <th>Seasonal Explanation</th>
+                    <th>Expected Recovery</th>
+                </tr>
+                <tr>
+                    <td><strong>CPA Increase</strong></td>
+                    <td>+12.6% (30-day)</td>
+                    <td>Fixed costs spread over fewer conversions</td>
+                    <td style="color: #28a745;">Natural recovery Sept-Oct</td>
+                </tr>
+                <tr>
+                    <td><strong>Conversion Volume</strong></td>
+                    <td>-15.3% decline</td>
+                    <td>Reduced consumer discretionary spending</td>
+                    <td style="color: #28a745;">Q4 demand increase expected</td>
+                </tr>
+                <tr>
+                    <td><strong>Competition Level</strong></td>
+                    <td>Low impression share</td>
+                    <td>Competitors reducing summer budgets</td>
+                    <td style="color: #28a745;">Maintain advantage position</td>
+                </tr>
+                <tr>
+                    <td><strong>Market Demand</strong></td>
+                    <td>Seasonal low point</td>
+                    <td>Hobby/collectible spending patterns</td>
+                    <td style="color: #28a745;">Recovery already beginning</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="optimization-box">
+            <div class="optimization-title">Strategic Advantage During Seasonal Low</div>
+            <div style="font-size: 13px;">
+                <strong>Competitive Position:</strong> Low competitor impression share creates scaling opportunity<br>
+                <strong>Recovery Preparation:</strong> Optimize attribution and keyword coverage before demand returns<br>
+                <strong>Timing Advantage:</strong> Technical improvements during low season maximize recovery impact
+            </div>
+        </div>
+
+        <div class="opportunity-box">
+            <h3>Seasonal Recovery Optimization Strategy</h3>
+            <p><strong>Phase 1:</strong> Fix attribution model consistency during low-demand period<br>
+            <strong>Phase 2:</strong> Capture seasonal recovery with optimized tracking and expanded keyword coverage<br>
+            <strong>Phase 3:</strong> Scale proven performers as Q4 demand increases</p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Competitive Advantage Analysis -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">04</div>
+        </div>
+        <div class="section-title">Competitive Intelligence Analysis</div>
+        
+        <div class="opportunity-box">
+            <h3>Low Competitive Auction Pressure Confirmed</h3>
+            <p><strong>Intelligence Data:</strong> Competitor bid analysis reveals conservative bidding strategies across major players<br>
+            <strong>Strategic Advantage:</strong> Opportunity to capture market share in less contested environment</p>
+        </div>
+
+        <div class="three-column">
+            <div class="competitor-section">
+                <h4 style="color: #cc5b27; margin-bottom: 15px;">Direct Neopixel Competitors</h4>
+                <div style="color: #ffc107; font-weight: bold; margin-bottom: 10px;">Conservative Bidding Detected</div>
+                <div style="font-size: 13px; margin-bottom: 15px;">
+                    <strong>neosabers.com:</strong> $0.26-$0.87 CPCs on broad terms<br>
+                    <strong>nsabers.com:</strong> $0.22-$0.70 CPCs on character terms<br>
+                    <strong>cxsaber.com:</strong> $0-$1.00 CPCs (ultra-conservative)
+                </div>
+                <div style="font-size: 12px;">
+                    <strong>Opportunity:</strong> Aggressive bidding on neopixel terms with higher CPCs can capture significant share
+                </div>
+            </div>
+            
+            <div class="competitor-section">
+                <h4 style="color: #cc5b27; margin-bottom: 15px;">Premium Tier Competitors</h4>
+                <div style="color: #28a745; font-weight: bold; margin-bottom: 10px;">Limited PPC Presence</div>
+                <div style="font-size: 13px; margin-bottom: 15px;">
+                    <strong>SaberForge:</strong> Minimal auction insights presence<br>
+                    <strong>SaberTrio:</strong> Low impression share in auctions<br>
+                    <strong>Focus:</strong> Relying on organic/brand recognition rather than paid search
+                </div>
+                <div style="font-size: 12px;">
+                    <strong>Strategy:</strong> Target their brand + modifier terms while they're not defending
+                </div>
+            </div>
+            
+            <div class="competitor-section">
+                <h4 style="color: #cc5b27; margin-bottom: 15px;">Budget Tier Analysis</h4>
+                <div style="color: #2196F3; font-weight: bold; margin-bottom: 10px;">UltraSabers Gap Confirmed</div>
+                <div style="font-size: 13px; margin-bottom: 15px;">
+                    <strong>UltraSabers:</strong> No neopixel technology offerings<br>
+                    <strong>swasabers.com:</strong> $0.22-$0.70 CPCs on basic terms<br>
+                    <strong>Weakness:</strong> Technology limitations vs. neopixel advancement
+                </div>
+                <div style="font-size: 12px;">
+                    <strong>Positioning:</strong> "Neopixel upgrade from basic lightsabers" messaging opportunity
+                </div>
+            </div>
+        </div>
+
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Competitive Analysis</th>
+                    <th>Bid Strategy Observed</th>
+                    <th>Market Opportunity</th>
+                    <th>Recommended Action</th>
+                </tr>
+                <tr>
+                    <td><strong>Neopixel Direct Competitors</strong></td>
+                    <td>$0.22-$0.87 conservative CPCs</td>
+                    <td>Low auction competition</td>
+                    <td style="color: #28a745;">Aggressive neopixel bidding</td>
+                </tr>
+                <tr>
+                    <td><strong>Premium Brands</strong></td>
+                    <td>Minimal PPC investment</td>
+                    <td>Brand + modifier targeting</td>
+                    <td style="color: #28a745;">Conquesting opportunity</td>
+                </tr>
+                <tr>
+                    <td><strong>Budget Tier</strong></td>
+                    <td>Basic term coverage only</td>
+                    <td>Technology superiority</td>
+                    <td style="color: #28a745;">Neopixel advantage messaging</td>
+                </tr>
+                <tr>
+                    <td><strong>Overall Market</strong></td>
+                    <td>Conservative across segments</td>
+                    <td>Share capture opportunity</td>
+                    <td style="color: #28a745;">Market leadership positioning</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="tier-box">
+            <div class="tier-title">Validated Market Opportunity: Technology Leadership in Uncontested Space</div>
+            <div style="font-size: 13px;">
+                <strong>Intelligence Confirms:</strong> Competitors bidding conservatively while you can establish neopixel market dominance<br>
+                <strong>Target Strategy:</strong> Higher CPCs on neopixel terms, competitor brand + modifiers, technology superiority messaging
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Optimization Roadmap -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">05</div>
+        </div>
+        <div class="section-title">Technical Optimization Roadmap</div>
+        
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Optimization Priority</th>
+                    <th class="current">Current State</th>
+                    <th class="month1">Phase 1 Target</th>
+                    <th class="month3">Phase 3 Goal</th>
+                </tr>
+                <tr>
+                    <td><strong>Attribution Model Consistency</strong></td>
+                    <td>70% Data Driven</td>
+                    <td>100% Data Driven</td>
+                    <td>Optimized Attribution</td>
+                </tr>
+                <tr>
+                    <td><strong>Primary Conversion Actions</strong></td>
+                    <td>5 actions</td>
+                    <td>2 actions</td>
+                    <td>Streamlined Tracking</td>
+                </tr>
+                <tr>
+                    <td><strong>Search Term Coverage</strong></td>
+                    <td>38.5% added keywords</td>
+                    <td>55% added keywords</td>
+                    <td>70% added keywords</td>
+                </tr>
+                <tr>
+                    <td><strong>Converting Terms Optimization</strong></td>
+                    <td>151 converting terms</td>
+                    <td>Top 50 as exact match</td>
+                    <td>Comprehensive coverage</td>
+                </tr>
+                <tr style="background: rgba(76, 175, 80, 0.2);">
+                    <td><strong>Expected CPA Impact</strong></td>
+                    <td>$119.22</td>
+                    <td>$105.00</td>
+                    <td>$95.00</td>
+                </tr>
+                <tr style="background: rgba(76, 175, 80, 0.2);">
+                    <td><strong>Conversion Volume</strong></td>
+                    <td>1,855 (30-day)</td>
+                    <td>2,200 (seasonal recovery)</td>
+                    <td>2,800 (optimized tracking)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="roi-visual">
+            <div class="roi-box">
+                <h4>Phase 1</h4>
+                <div>Attribution Fix</div>
+                <div style="font-size: 12px; margin-top: 8px;">Consolidate tracking<br>100% Data Driven</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="roi-box">
+                <h4>Phase 2</h4>
+                <div>Keyword Optimization</div>
+                <div style="font-size: 12px; margin-top: 8px;">Convert top performers<br>Expand coverage</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="roi-box">
+                <h4>Phase 3</h4>
+                <div>Seasonal Scaling</div>
+                <div style="font-size: 12px; margin-top: 8px;">Q4 demand capture<br>Competitive advantage</div>
+            </div>
+        </div>
+
+        <div class="technical-box">
+            <h3>Implementation Priority Framework</h3>
+            <p><strong>Week 1-2:</strong> Attribution model consolidation and Data Driven migration<br>
+            <strong>Week 3-4:</strong> Convert top 50 converting search terms to exact match keywords<br>
+            <strong>Month 2-3:</strong> Expand keyword coverage and prepare for seasonal demand recovery</p>
+        </div>
+    </div>
+
+    <!-- Slide 6: Brand Campaign Strategy -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">06</div>
+        </div>
+        <div class="section-title">Brand Campaign Optimization Strategy</div>
+        
+        <div class="optimization-box">
+            <div class="optimization-title">Search Volume Constraint Analysis</div>
+            <div style="font-size: 13px;">
+                <strong>Client Insight:</strong> "Brand campaign currently limited by search volume"<br>
+                <strong>Reality:</strong> TROAS reduction won't create new branded searches<br>
+                <strong>Strategy:</strong> Focus on coverage expansion rather than budget increases
+            </div>
+        </optimization-box>
+
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Brand Expansion Strategy</th>
+                    <th>Current Coverage</th>
+                    <th>Expansion Opportunity</th>
+                    <th>Expected Impact</th>
+                </tr>
+                <tr>
+                    <td><strong>Brand Variations</strong></td>
+                    <td>Core brand terms</td>
+                    <td>"sabers pro", "saber pro", misspellings</td>
+                    <td style="color: #28a745;">+15% impression capture</td>
+                </tr>
+                <tr>
+                    <td><strong>Brand + Modifiers</strong></td>
+                    <td>Limited coverage</td>
+                    <td>"saberspro review", "saberspro shipping"</td>
+                    <td style="color: #28a745;">+25% related traffic</td>
+                </tr>
+                <tr>
+                    <td><strong>Defensive Bidding</strong></td>
+                    <td>Basic protection</td>
+                    <td>Competitor conquesting protection</td>
+                    <td style="color: #28a745;">Brand protection</td>
+                </tr>
+                <tr>
+                    <td><strong>Cross-Campaign Integration</strong></td>
+                    <td>Separate brand campaign</td>
+                    <td>Brand terms in other campaigns as exact</td>
+                    <td style="color: #28a745;">Coverage redundancy</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <div class="section-title" style="font-size: 1.4em;">Realistic Brand Scaling</div>
+                <ul class="bullet-points">
+                    <li>Expand brand term variations and misspellings</li>
+                    <li>Add brand + product modifier combinations</li>
+                    <li>Implement defensive bidding strategy</li>
+                    <li>Cross-campaign exact match brand coverage</li>
+                    <li>Monitor for competitive brand bidding</li>
+                </ul>
+            </div>
+            <div>
+                <div class="section-title" style="font-size: 1.4em;">Budget Reallocation Logic</div>
+                <ul class="bullet-points">
+                    <li>Maintain brand campaign efficiency rather than forcing scale</li>
+                    <li>Reallocate brand savings to converting product terms</li>
+                    <li>Focus budget increases on high-opportunity non-brand terms</li>
+                    <li>Use brand performance as efficiency benchmark</li>
+                    <li>Prepare for seasonal demand recovery scaling</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Brand Campaign Refined Strategy</h3>
+            <p><strong>Approach:</strong> Coverage expansion over budget increases<br>
+            <strong>Focus:</strong> Capture all brand-adjacent searches efficiently<br>
+            <strong>Measurement:</strong> Impression share monitoring for brand protection</p>
+        </div>
+    </div>
+
+    <!-- Slide 7: Financial Projections -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">07</div>
+        </div>
+        <div class="section-title">Financial Impact Projections</div>
+        
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Optimization Impact</th>
+                    <th>Current Performance</th>
+                    <th>Phase 1 Target</th>
+                    <th>Phase 3 Goal</th>
+                </tr>
+                <tr>
+                    <td><strong>Monthly Conversions</strong></td>
+                    <td>1,855</td>
+                    <td>2,200</td>
+                    <td>2,800</td>
+                </tr>
+                <tr>
+                    <td><strong>Search Terms CPA</strong></td>
+                    <td>$119.22</td>
+                    <td>$105.00</td>
+                    <td>$95.00</td>
+                </tr>
+                <tr>
+                    <td><strong>Attribution Accuracy</strong></td>
+                    <td>70% optimized</td>
+                    <td>100% optimized</td>
+                    <td>Advanced optimization</td>
+                </tr>
+                <tr style="background: rgba(76, 175, 80, 0.2);">
+                    <td><strong>Monthly Revenue Impact</strong></td>
+                    <td>$221K (current)</td>
+                    <td>$262K (+18%)</td>
+                    <td>$334K (+51%)</td>
+                </tr>
+                <tr style="background: rgba(76, 175, 80, 0.2);">
+                    <td><strong>Efficiency Improvement</strong></td>
+                    <td>Baseline</td>
+                    <td>12% CPA reduction</td>
+                    <td>20% CPA reduction</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card" style="border-color: #28a745;">
+                <span class="stat-number" style="color: #28a745;">+51%</span>
+                <div class="stat-label">Revenue Potential<br>(Phase 3)</div>
+            </div>
+            <div class="stat-card" style="border-color: #2196F3;">
+                <span class="stat-number" style="color: #2196F3;">-20%</span>
+                <div class="stat-label">CPA Improvement<br>(Technical Optimization)</div>
+            </div>
+            <div class="stat-card" style="border-color: #ff9800;">
+                <span class="stat-number" style="color: #ff9800;">+945</span>
+                <div class="stat-label">Additional Monthly<br>Conversions</div>
+            </div>
+            <div class="stat-card" style="border-color: #E91E63;">
+                <span class="stat-number" style="color: #E91E63;">100%</span>
+                <div class="stat-label">Attribution Model<br>Optimization</div>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div>
+                <div class="section-title" style="font-size: 1.4em;">Technical Optimization Value</div>
+                <ul class="bullet-points">
+                    <li>Attribution model consistency: +8% conversion accuracy</li>
+                    <li>Search term coverage expansion: +12% traffic control</li>
+                    <li>Seasonal recovery preparation: +25% demand capture</li>
+                    <li>Competitive advantage maintenance: Sustained efficiency</li>
+                    <li>Data quality improvement: Better optimization decisions</li>
+                </ul>
+            </div>
+            <div>
+                <div class="section-title" style="font-size: 1.4em;">Market Position Strengthening</div>
+                <ul class="bullet-points">
+                    <li>Low competitive pressure exploitation</li>
+                    <li>Neopixel technology advantage expansion</li>
+                    <li>Seasonal recovery positioning for Q4</li>
+                    <li>Brand protection and coverage expansion</li>
+                    <li>Quality Score advantages from optimization</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="opportunity-box">
+            <h3>Conservative Growth Projections</h3>
+            <p><strong>Technical Fixes:</strong> 20% CPA improvement through attribution optimization<br>
+            <strong>Seasonal Recovery:</strong> 25% volume increase as market demand returns<br>
+            <strong>Competitive Advantage:</strong> Sustained efficiency in low-pressure auction environment</p>
+        </div>
+    </div>
+
+    <!-- Slide 8: Implementation Plan -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">08</div>
+        </div>
+        <div class="section-title">Implementation Roadmap</div>
+        
+        <div class="roi-visual">
+            <div class="roi-box">
+                <h4>Week 1-2</h4>
+                <div>Attribution Fix</div>
+                <div style="font-size: 12px; margin-top: 8px;">Consolidate to 2 actions<br>100% Data Driven model</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="roi-box">
+                <h4>Week 3-4</h4>
+                <div>Keyword Optimization</div>
+                <div style="font-size: 12px; margin-top: 8px;">Convert top 50 terms<br>Expand phrase match</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="roi-box">
+                <h4>Month 2</h4>
+                <div>Coverage Expansion</div>
+                <div style="font-size: 12px; margin-top: 8px;">55% added keyword target<br>Brand term variants</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="roi-box">
+                <h4>Month 3</h4>
+                <div>Seasonal Scaling</div>
+                <div style="font-size: 12px; margin-top: 8px;">Q4 demand capture<br>70% coverage goal</div>
+            </div>
+        </div>
+
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th>Implementation Phase</th>
+                    <th>Technical Actions</th>
+                    <th>Success Metrics</th>
+                    <th>Risk Level</th>
+                </tr>
+                <tr>
+                    <td><strong>Attribution Optimization</strong></td>
+                    <td>Consolidate conversion actions, migrate to Data Driven</td>
+                    <td>100% consistent attribution</td>
+                    <td style="color: #28a745;">LOW</td>
+                </tr>
+                <tr>
+                    <td><strong>Search Term Conversion</strong></td>
+                    <td>Add top 50 converting terms as exact match</td>
+                    <td>55% added keyword coverage</td>
+                    <td style="color: #28a745;">LOW</td>
+                </tr>
+                <tr>
+                    <td><strong>Match Type Expansion</strong></td>
+                    <td>Add phrase match coverage for key terms</td>
+                    <td>Improved impression capture</td>
+                    <td style="color: #ffc107;">MEDIUM</td>
+                </tr>
+                <tr>
+                    <td><strong>Seasonal Preparation</strong></td>
+                    <td>Optimize for Q4 demand recovery</td>
+                    <td>Ready for 25% volume increase</td>
+                    <td style="color: #28a745;">LOW</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="technical-box">
+            <h3>Success Monitoring Framework</h3>
+            <p><strong>Weekly:</strong> Attribution consistency verification and conversion tracking accuracy<br>
+            <strong>Bi-weekly:</strong> Search term performance analysis and keyword expansion opportunities<br>
+            <strong>Monthly:</strong> Seasonal demand pattern monitoring and competitive landscape assessment</p>
+        </div>
+    </div>
+
+    <!-- Slide 9: Strategic Recommendation -->
+    <div class="slide">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-number">09</div>
+        </div>
+        <div class="main-title" style="font-size: 2.5em;">Strategic Recommendation</div>
+        <div class="subtitle">Technical Optimization with Seasonal Recovery Positioning</div>
+        
+        <div class="opportunity-box">
+            <h3>Optimization-First Strategy Approved</h3>
+            <div class="two-column" style="text-align: left;">
+                <div>
+                    <ul class="bullet-points">
+                        <li>Attribution model consistency (5→2 conversion actions)</li>
+                        <li>100% Data Driven attribution migration</li>
+                        <li>Convert 50 top search terms to exact match</li>
+                        <li>Expand keyword coverage from 38.5% to 70%</li>
+                    </ul>
+                </div>
+                <div>
+                    <ul class="bullet-points">
+                        <li>Brand campaign coverage expansion (not budget)</li>
+                        <li>Seasonal recovery preparation for Q4</li>
+                        <li>Competitive advantage maintenance</li>
+                        <li>Quality Score optimization through better structure</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="performance-table">
+            <table>
+                <tr>
+                    <th style="background: #cc5b27;">Optimization Impact</th>
+                    <th>Current State</th>
+                    <th>Technical Fixes</th>
+                    <th>Seasonal Recovery</th>
+                    <th>Combined Result</th>
+                </tr>
+                <tr>
+                    <td><strong>Monthly Conversions</strong></td>
+                    <td>1,855</td>
+                    <td>2,200</td>
+                    <td>2,500</td>
+                    <td>2,800</td>
+                </tr>
+                <tr>
+                    <td><strong>Search Terms CPA</strong></td>
+                    <td>$119.22</td>
+                    <td>$105.00</td>
+                    <td>$100.00</td>
+                    <td>$95.00</td>
+                </tr>
+                <tr>
+                    <td><strong>Attribution Accuracy</strong></td>
+                    <td>70% optimized</td>
+                    <td>100% optimized</td>
+                    <td>100% optimized</td>
+                    <td>100% optimized</td>
+                </tr>
+                <tr>
+                    <td><strong>Keyword Control</strong></td>
+                    <td>38.5% coverage</td>
+                    <td>55% coverage</td>
+                    <td>65% coverage</td>
+                    <td>70% coverage</td>
+                </tr>
+                <tr>
+                    <td><strong>Competitive Position</strong></td>
+                    <td>Low pressure advantage</td>
+                    <td>Enhanced efficiency</td>
+                    <td>Market leadership</td>
+                    <td>Dominant position</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="cta-section">
+            <div style="font-size: 1.4em; margin-bottom: 20px;">
+                <strong>RECOMMENDATION: TECHNICAL OPTIMIZATION WITH SEASONAL POSITIONING</strong>
+            </div>
+            <div style="font-size: 1.1em;">
+                Focus: Attribution consistency + keyword coverage expansion during seasonal low<br>
+                <strong>Timeline: 8-week technical optimization → Q4 seasonal recovery capture</strong><br>
+                <strong>Expected Impact: 20% CPA improvement + 51% conversion volume increase</strong>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
